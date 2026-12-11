@@ -35,7 +35,7 @@ function App() {
           <button
             type="button"
             className={screen === 'book' ? 'nav-btn active' : 'nav-btn'}
-            onClick={() => setScreen('book')}
+            onClick={() => handleBookRoom()}
           >
             Đặt phòng
           </button>
@@ -47,10 +47,6 @@ function App() {
             Lịch của tôi
           </button>
         </nav>
-        <div className="user-box">
-          <span>Nguyễn Minh Anh · Quản lý vận hành</span>
-          <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJ3FQzlCPRMwjWztwwkTe79oMySf2-yL1UPc_99dcyKnXTE8S83eegtsO6KX1zocVlh126nuXeM4YajSekWP7gbAK8recA0uvt1yuiup7S-7Z94Z01pSbTO41QEyRuFEljyVgl4ED3NjWIotp3yVkZs5nP3iZ0uErXAhV5o3kaQIEpFXxFHCH5R148eTgtoFPH6kr9K-uUYru21bHoxt9hmFIFi35u1q6r0jVud3D7eD7yFzn-C_qWJcbUFpSY_xU" alt="Ảnh đại diện" />
-        </div>
       </header>
       {screen === 'rooms' && <Rooms onBookRoom={handleBookRoom} />}
       {screen === 'book' && <BookingForm initialRoomId={selectedRoomId} />}

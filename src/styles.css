@@ -260,22 +260,3 @@ select {
 .room-book-btn {
   width: 100%;
 }
-
-.room-image {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  border-radius: 8px;
-}
-
-.user-box {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.user-box img {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-}

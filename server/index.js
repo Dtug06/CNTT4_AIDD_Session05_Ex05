@@ -39,9 +39,17 @@ createServer(async (request, response) => {
     } catch {
       return send(response, 400, {error: 'Thông tin chưa hợp lệ'});
     }
-    const {roomId, owner, title, date, startTime, endTime} = body || {};
-    if (!roomId || !owner || !title || !date || !startTime || !endTime || endTime <= startTime) {
+    const {roomId: selectedRoomId, owner, title, date, startTime, endTime} = body || {};
+    const roomId = typeof selectedRoomId === 'number' ||
+      (typeof selectedRoomId === 'string' && /^\d+$/.test(selectedRoomId))
+      ? Number(selectedRoomId) : 0;
+    if (![owner, title, date, startTime, endTime].every((value) => typeof value === 'string' && value.trim()) ||
+        endTime <= startTime) {
       return send(response, 400, {error: 'Thông tin chưa hợp lệ'});
+    }
+    if (!Number.isSafeInteger(roomId) || roomId < 1 ||
+        !db.prepare('SELECT id FROM rooms WHERE id = ?').get(roomId)) {
+      return send(response, 400, {error: 'Phòng đã chọn không tồn tại'});
     }
     const clash = db
       .prepare('SELECT id FROM bookings WHERE room_id = ? AND date = ? AND cancelled_at IS NULL AND start_time < ? AND end_time > ?')
